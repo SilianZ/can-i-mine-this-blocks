@@ -11,11 +11,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Item.class)
 public class MixinItem {
     @Inject(method = "isIn(Lnet/minecraft/tag/Tag;)Z", at = @At("HEAD"), cancellable = true)
-    private void isIn(Tag<Item> tag, CallbackInfoReturnable<Boolean> cir) {
-        if (!(tag instanceof Tag.Identified)) return;
-        for (ToolHandler toolHandler : ToolHandler.TOOL_HANDLERS) {
-            if (toolHandler.defaultTool == (Object) this && toolHandler.tag.getId() == ((Tag.Identified<Item>) tag).getId()) {
-                cir.setReturnValue(true);
+    private void isIn(Tag<Item> Silian_tag, CallbackInfoReturnable<Boolean> Silian_cir) {
+        if (!(Silian_tag instanceof Tag.Identified)) return;
+        for (ToolHandler Silian_toolHandler : ToolHandler.TOOL_HANDLERS) {
+            if (Silian_toolHandler.defaultTool == (Object) this && Silian_toolHandler.tag.getId() == ((Tag.Identified<Item>) Silian_tag).getId()) {
+                Silian_cir.setReturnValue(true);
             }
         }
     }

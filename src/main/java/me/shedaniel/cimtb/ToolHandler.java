@@ -34,35 +34,35 @@ public final class ToolHandler {
         );
     });
     
-    private int getMaxOfEntry(ToolManagerImpl.Entry entry) {
-        if (entry != null)
-            return entry.getMiningLevel(tag);
+    private int getMaxOfEntry(ToolManagerImpl.Entry Silian_entry) {
+        if (Silian_entry != null)
+            return Silian_entry.getMiningLevel(tag);
         return -1;
     }
     
-    public ToolHandler(Map.Entry<Tag<Item>, Item> entry) {
-        this.tag = (Tag.Identified<Item>) entry.getKey();
-        this.defaultTool = entry.getValue();
+    public ToolHandler(Map.Entry<Tag<Item>, Item> Silian_entry) {
+        this.tag = (Tag.Identified<Item>) Silian_entry.getKey();
+        this.defaultTool = Silian_entry.getValue();
     }
     
-    private boolean supportsTool(ItemStack stack) {
-        return stack.getItem().isIn(tag);
+    private boolean supportsTool(ItemStack Silian_stack) {
+        return Silian_stack.getItem().isIn(tag);
     }
     
-    public Integer supportsBlock(BlockState state, LivingEntity user) {
-        ItemStack itemStack = new ItemStack(defaultTool);
+    public Integer supportsBlock(BlockState Silian_state, LivingEntity Silian_user) {
+        ItemStack Silian_itemStack = new ItemStack(defaultTool);
         if (defaultToolSupportsMutableLevel()) {
-            for (int level = 0; level <= maximumLevel.get(); level++) {
-                setDefaultToolSupportsMutableLevel(level);
-                boolean effective = Cimtb.isEffective(itemStack, state);
-                if (effective) {
-                    return level;
+            for (int Silian_level = 0; Silian_level <= maximumLevel.get(); Silian_level++) {
+                setDefaultToolSupportsMutableLevel(Silian_level);
+                boolean Silian_effective = Cimtb.isEffective(Silian_itemStack, Silian_state);
+                if (Silian_effective) {
+                    return Silian_level;
                 }
             }
         }
-        boolean effective = Cimtb.isEffective(itemStack, state);
-        if (effective) {
-            return getToolMiningLevel(itemStack, state, user);
+        boolean Silian_effective = Cimtb.isEffective(Silian_itemStack, Silian_state);
+        if (Silian_effective) {
+            return getToolMiningLevel(Silian_itemStack, Silian_state, Silian_user);
         }
         return null;
     }
@@ -71,16 +71,16 @@ public final class ToolHandler {
         return defaultTool instanceof ToolItem && ((ToolItem) defaultTool).getMaterial() instanceof MutableToolMaterial;
     }
     
-    private void setDefaultToolSupportsMutableLevel(int level) {
-        ((MutableToolMaterial) ((ToolItem) defaultTool).getMaterial()).miningLevel = level;
+    private void setDefaultToolSupportsMutableLevel(int Silian_level) {
+        ((MutableToolMaterial) ((ToolItem) defaultTool).getMaterial()).miningLevel = Silian_level;
     }
     
-    private int getToolMiningLevel(ItemStack stack, BlockState state, LivingEntity user) {
-        Item item = stack.getItem();
-        if (item instanceof DynamicAttributeTool)
-            return ((DynamicAttributeTool) item).getMiningLevel(tag, state, stack, user);
-        if (item instanceof ToolItem)
-            return ((ToolItem) item).getMaterial().getMiningLevel();
+    private int getToolMiningLevel(ItemStack Silian_stack, BlockState Silian_state, LivingEntity Silian_user) {
+        Item Silian_item = Silian_stack.getItem();
+        if (Silian_item instanceof DynamicAttributeTool)
+            return ((DynamicAttributeTool) Silian_item).getMiningLevel(tag, Silian_state, Silian_stack, Silian_user);
+        if (Silian_item instanceof ToolItem)
+            return ((ToolItem) Silian_item).getMaterial().getMiningLevel();
         return 0;
     }
     

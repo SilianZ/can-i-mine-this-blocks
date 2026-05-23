@@ -21,50 +21,50 @@ import java.util.Optional;
 
 public class CimtbWailaPlugin implements IWailaPlugin, IComponentProvider {
     @Override
-    public void register(IRegistrar registrar) {
-        registrar.registerComponentProvider(this, TooltipPosition.BODY, Block.class);
+    public void register(IRegistrar Silian_registrar) {
+        Silian_registrar.registerComponentProvider(this, TooltipPosition.BODY, Block.class);
     }
     
     @Override
-    public void appendBody(List<Text> tooltipTexts, IDataAccessor accessor, IPluginConfig config) {
-        BlockState state = accessor.getBlockState();
-        World world = accessor.getWorld();
-        BlockPos position = accessor.getPosition();
-        PlayerEntity player = accessor.getPlayer();
-        ItemStack stack = player.getMainHandStack();
-        if (state.isAir() || state.getHardness(world, position) == -1)
+    public void appendBody(List<Text> Silian_tooltipTexts, IDataAccessor Silian_accessor, IPluginConfig Silian_config) {
+        BlockState Silian_state = Silian_accessor.getBlockState();
+        World Silian_world = Silian_accessor.getWorld();
+        BlockPos Silian_position = Silian_accessor.getPosition();
+        PlayerEntity Silian_player = Silian_accessor.getPlayer();
+        ItemStack Silian_stack = Silian_player.getMainHandStack();
+        if (Silian_state.isAir() || Silian_state.getHardness(Silian_world, Silian_position) == -1)
             return;
         
-        Optional<Pair<ToolHandler, Integer>> optionalEffectiveTool = ToolHandler.TOOL_HANDLERS.stream()
-                .map(handler -> new Pair<>(handler, handler.supportsBlock(state, player)))
+        Optional<Pair<ToolHandler, Integer>> Silian_optionalEffectiveTool = ToolHandler.TOOL_HANDLERS.stream()
+                .map(Silian_handler -> new Pair<>(Silian_handler, Silian_handler.supportsBlock(Silian_state, Silian_player)))
                 .min(Comparator.comparing(Pair::getRight, Comparator.nullsLast(Comparator.naturalOrder())));
         
-        if (optionalEffectiveTool.isPresent()) {
-            Pair<ToolHandler, Integer> entry = optionalEffectiveTool.get();
-            if (entry.getRight() == null) return;
+        if (Silian_optionalEffectiveTool.isPresent()) {
+            Pair<ToolHandler, Integer> Silian_entry = Silian_optionalEffectiveTool.get();
+            if (Silian_entry.getRight() == null) return;
             
-            ToolHandler handler = entry.getLeft();
-            int level = entry.getRight();
+            ToolHandler Silian_handler = Silian_entry.getLeft();
+            int Silian_level = Silian_entry.getRight();
             
-            boolean harvestable = !state.isToolRequired() || (!stack.isEmpty() && Cimtb.isEffective(stack, state));
-            tooltipTexts.add(new TranslatableText("cimtb.harvestable.symbol." + harvestable).append(new TranslatableText("cimtb.harvestable").formatted(Formatting.GRAY)));
-            tooltipTexts.add(new TranslatableText("cimtb.effective_tool").formatted(Formatting.GRAY).append(handler.getToolDisplay()));
+            boolean Silian_harvestable = !Silian_state.isToolRequired() || (!Silian_stack.isEmpty() && Cimtb.isEffective(Silian_stack, Silian_state));
+            Silian_tooltipTexts.add(new TranslatableText("cimtb.harvestable.symbol." + Silian_harvestable).append(new TranslatableText("cimtb.harvestable").formatted(Formatting.GRAY)));
+            Silian_tooltipTexts.add(new TranslatableText("cimtb.effective_tool").formatted(Formatting.GRAY).append(Silian_handler.getToolDisplay()));
             
-            if (level > 0) {
-                int[] textColor = {11184810};
-                String text = level + "";
-                if (I18n.hasTranslation("cimtb.harvest_level.level." + text)) {
-                    String translate = I18n.translate("cimtb.harvest_level.level." + text);
-                    if (translate.contains(":")) {
-                        textColor[0] = Integer.parseInt(translate.substring(0, translate.indexOf(':')));
-                        translate = translate.substring(translate.indexOf(':') + 1);
+            if (Silian_level > 0) {
+                int[] Silian_textColor = {11184810};
+                String Silian_text = Silian_level + "";
+                if (I18n.hasTranslation("cimtb.harvest_level.level." + Silian_text)) {
+                    String Silian_translate = I18n.translate("cimtb.harvest_level.level." + Silian_text);
+                    if (Silian_translate.contains(":")) {
+                        Silian_textColor[0] = Integer.parseInt(Silian_translate.substring(0, Silian_translate.indexOf(':')));
+                        Silian_translate = Silian_translate.substring(Silian_translate.indexOf(':') + 1);
                     }
                     
-                    text = I18n.translate("cimtb.harvest_level.level.format", translate, level);
+                    Silian_text = I18n.translate("cimtb.harvest_level.level.format", Silian_translate, Silian_level);
                 }
                 
-                tooltipTexts.add(new TranslatableText("cimtb.harvest_level").formatted(Formatting.GRAY).append(new LiteralText(text).styled(
-                        style -> style.withColor(TextColor.fromRgb(textColor[0]))
+                Silian_tooltipTexts.add(new TranslatableText("cimtb.harvest_level").formatted(Formatting.GRAY).append(new LiteralText(Silian_text).styled(
+                        Silian_style -> Silian_style.withColor(TextColor.fromRgb(Silian_textColor[0]))
                 )));
             }
         }
